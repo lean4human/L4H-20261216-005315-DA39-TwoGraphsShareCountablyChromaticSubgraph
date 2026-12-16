@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b489d2de6fae82604669dab66dfc76176e5e560ca89bad5879ef12c7cf7891c7",
-      "source": {
-        "revision": "d0c9db1c3e5acf9bf90acc46f26c9d3c0672b168",
-        "path": "README.md",
-        "sha256": "163193198b856462a89daec25b45e5f916e62b672601d7bb70dc3e0bc5cfbd0b",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Contemporary Mathematics 65 (1987), printed p. 224, Question 4, second sentence, referring to the two graphs of the first uncountable chromatic number in the first sentence.",
-        "prior_credit": "Paul Erdős posed the two-graph question in the 1987 source. The Formal Conjectures authors recorded the same statement in Lean. Erdős, Hajnal and Shelah proved the common odd-cycle consequence. De Bruijn and Erdős proved the finite-color compactness theorem used in the scope analysis. Chris Lambie-Hanson established the separate finite-subgraph growth theorem. Johan Land’s 2026 manuscript establishes a distinct obstruction for preserving uncountable chromatic number."
-      },
       "reading": {
         "en": {
           "statement": "Must there exist a simple graph $H$ with $\\chi(H)=\\aleph_0$ that is isomorphic to a subgraph of $G_1$ and to a subgraph of $G_2$? Each copy is given by an independent injective map of vertices that preserves edges. The images may have additional edges in the host graphs.",
@@ -35,7 +23,43 @@
           "title": "埃尔德什第 62 题中的两图公共子图能否具有可数无限色数",
           "value": "这个目标检验两张色数都是第一不可数基数的图，是否总能容纳同一张可数无限色数的子图。两项拷贝条件允许分别在各自的宿主图中选择顶点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "恰为 ℵ₀ 同时要求存在可数着色和排除所有有限着色。对固定宿主对，这等价于有限公共子图的色数无统一有限上界。正向用紧致性并限制两份拷贝。逆向逐步选色数至少为目标下界加两宿主已用顶点总数的有限公共图，在 H 侧删去任一拷贝碰到已用顶点的原像。每删一点至多降一色，故余图仍有目标色数下界。取余图的可数无交并，两边各自拼合单射，得到恰为 ℵ₀ 的公共图。",
+        "correspondence": {
+          "conclusion": "先给出一个顶点类型和一张简单图 H，再要求 H 的最小颜色基数恰为 ℵ₀，并给出 H 到每张宿主的拷贝存在性。",
+          "correspondence": "双语稿给出的基数、问句和保边单射条件，与 Lean 的 Cardinal、存在量词和两个 IsContained 合取逐项对应。通用量词只绑定宿主，H 以及两份拷贝可随宿主对而选。",
+          "definitions": "每份合法着色用一个颜色类型和一个在边两端取异色的函数给出。顶点自身可作为颜色，所以可行颜色基数集合非空。基数良序使该集合的下确界等于最小元。子图拷贝通过单射把边送到边，像顶点间可以舍弃宿主的额外边。",
+          "hypotheses": "两个顶点类型与两套邻接关系各自量化。两条相继的等式前提要求两张宿主图各自的最小颜色基数都恰为 ℵ₁。",
+          "reviewer": "site-review-SA1hYl7I8zxQklKiyDT4Fbr9AEWukKRV8fYoNK2Et8U",
+          "scope": "第 4 问第一句只问公共四色图。若第二句成立，紧致性给出一张有限且不可三染的公共图，删点到色数首次降至四即可回答第一句。第三句和第四句分别问可数多图的两两障碍和任意有限图族，量化范围另有变化。",
+          "source_statement": "印刷第 224 页第 4 问第二句是“Perhaps they have a common ℵ₀-chromatic subgraph as well.”。第二句的 they 指前一句的图 G₁ 与 G₂，两图色数均为 ℵ₁。"
+        },
+        "dependencies": "Erdős、Hajnal 和 Shelah 的定理 3 只给出取长度高于双方门槛的公共奇圈，其色数为三。Lambie-Hanson 的定理 A 允许对每张预先指定的 ℵ₀ 色数图，用紧致性取一张有限不可二染子图 F，再以 f(3) 大于 F 的顶点数造出避开它的宿主。此序与 E62 先给宿主对再选 H 的顺序不同。Land 的 E740 定理使一张 ℵ₁ 色数宿主的无三角形子图至多可数染色，该上界允许等号。沿偶数序列取所有有限前缀得到该宿主中的可数无限完全图。任意 ℵ₁ 色数伙伴图的有限高色数见证之并，是可数顶点且色数恰为 ℵ₀ 的图，可借该完全图嵌入 Land 的宿主。",
+        "domains": "在固定 Lean 目标的 Type 0 宇宙内，V₁、V₂、W 及颜色类型 C 各自取类型。原文与目标均通过色数约束宿主。色数为 ℵ₁ 只要求至少 ℵ₁ 个顶点，宿主可以拥有更多顶点。H 的顶点数也可超过 ℵ₀。",
+        "evidence": {
+          "audit_sha256": "8b81f692d3e08a2bce555a26ec35bb32f64e79bd1878a4e518fa391f48362522",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cc8c0f0f348f6027b5a0489d20521c3eacf0f797db7fcae23bab57a0719ba134"
+        },
+        "nonvacuity": "取两张顶点数为 ℵ₁ 的完全图。每张完全图的任意合法着色都对顶点单射，故恰有色数 ℵ₁。选一张可数无限完全图，它的色数恰为 ℵ₀，在两边分别选可数多个顶点即可得到两份拷贝。",
+        "preparer": "site-publication-d0c9db1c3e5acf9bf90acc46f26c9d3c0672b168",
+        "reviewer": "site-review-SA1hYl7I8zxQklKiyDT4Fbr9AEWukKRV8fYoNK2Et8U",
+        "source_sha256": "163193198b856462a89daec25b45e5f916e62b672601d7bb70dc3e0bc5cfbd0b",
+        "target_digest": "b489d2de6fae82604669dab66dfc76176e5e560ca89bad5879ef12c7cf7891c7"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Contemporary Mathematics 65 (1987), printed p. 224, Question 4, second sentence, referring to the two graphs of the first uncountable chromatic number in the first sentence.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the two-graph question in the 1987 source. The Formal Conjectures authors recorded the same statement in Lean. Erdős, Hajnal and Shelah proved the common odd-cycle consequence. De Bruijn and Erdős proved the finite-color compactness theorem used in the scope analysis. Chris Lambie-Hanson established the separate finite-subgraph growth theorem. Johan Land’s 2026 manuscript establishes a distinct obstruction for preserving uncountable chromatic number.",
+        "revision": "d0c9db1c3e5acf9bf90acc46f26c9d3c0672b168",
+        "sha256": "163193198b856462a89daec25b45e5f916e62b672601d7bb70dc3e0bc5cfbd0b"
+      },
+      "state": "ready",
+      "target_digest": "b489d2de6fae82604669dab66dfc76176e5e560ca89bad5879ef12c7cf7891c7"
     }
   }
 }
