@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空顶点图具有空调色板着色，色数为零。非空无边图的色数为一，因为映到单点可行，映到空集不可行。",
+      "clause": "coloring-cardinal",
+      "conclusion": "基数良序保证可行集合的下确界确实有一份着色达到。由此等式给出达到该基数的上界，也给出低于该基数均不可行的下界。",
+      "definitions": "Coloring C 要求每条边的两端取不同颜色。用 Cardinal.mk C 标出整个颜色类型的基数，sInf 取所有可行基数中的最小值。",
+      "dependencies": "此处用到顶点着色的邻接条件、颜色类型的基数和基数良序。固定 Formal Conjectures 的 Vertex.lean 定义给出了同一个下确界表达式。",
+      "hypotheses": "简单图的无自环性保证以顶点自己为颜色的恒等映射是一份合法着色，因此对每个受量化的图，可行基数集合都非空。",
+      "nonvacuity": "二点完全图可用两个不同的颜色着色，唯一的边排除以单个颜色着色，因此公式在这个实例中给出二。",
+      "quantifiers": "对每个候选基数 κ 分别考察某一颜色类型 C 和一份合法着色的存在性。颜色类型可以随 κ 或图改变。",
+      "scope_and_credit": "这一子句说明 Erdős 原刊的 chromatic 用语在目标中的数学含义。Lean 表达方式沿用 Formal Conjectures，研究引文无需作为新增数学假设。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许两宿主图相等。此时从该图取色数任意高的有限子图，其可数并给出一份可供两边同时使用的见证。",
+      "clause": "two-hosts",
+      "conclusion": "任意宿主对给定后才选择 W 与 H，故共用的见证可以利用两宿主的共同有限子图结构。",
+      "definitions": "SimpleGraph 用对称且无自环的邻接关系编码简单无向图，邻接是命题，同一对点间无需另选一条边。",
+      "dependencies": "独立顶点类型与 Mathlib 的 SimpleGraph 足以表达宿主数据。用色数的定义约束后，两集合可以无交，因为各自的边由本身类型决定。",
+      "hypotheses": "顶点类型之间没有先验关系。宿主满足要求的条件来自后续色数等式，因此不需要提供从一宿主到另一宿主的映射。",
+      "nonvacuity": "取第一不可数序数的顶点集以及它与一个单点的无交和，各用完全图。两集合不同且基数仍为 ℵ₁，故两量词可以独立实例化。",
+      "quantifiers": "先任取 V₁、V₂，再各自给出其上的 G₁、G₂。若两顶点类型相同，量词仍允许两张图的邻接关系不同。",
+      "scope_and_credit": "原刊前一句明确指名 G₁ 与 G₂，给第二句提供两张宿主的量化依据。图族版本另外量化族的大小，固定上游亦另列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "宿主可以超出 ℵ₁ 个顶点。把任意更多的孤立点加到 ℵ₁ 完全图上，原完全子图给出下界，用同一固定颜色染新增孤立点仍给出上界。",
+      "clause": "exact-host-cardinals",
+      "conclusion": "宿主假设只决定什么时候需寻找公共见证。结论中的最小颜色基数另由 Cardinal.aleph0 指定。",
+      "definitions": "Cardinal.aleph 1 给出紧接可数无限基数后的第一不可数基数。等式要求每张图有 ℵ₁ 着色，且任何较小调色板皆不够。",
+      "dependencies": "若两种颜色类型之间有双射，沿双射重命名颜色可双向转移合法着色。ℵ₁ 与 ℵ₀ 之间没有别的基数。",
+      "hypotheses": "一图色数为 ℵ₂ 即使不可数，也不满足它在目标中的等式。这里两张图的约束分别起作用。",
+      "nonvacuity": "两张 ℵ₁ 完全图都可用各自顶点作颜色，而任意合法着色必须区分全部顶点。两个相同基数的等式可以同时满足。",
+      "quantifiers": "固定一对图后，必须分别具备两条基数等式才能应用目标。形式上的连续蕴含与将两等式合取为前提等价。",
+      "scope_and_credit": "Erdős 印刷原文第一句在两图之后使用 ℵ₁-chromatic。第二句由 they 继承这两条限制，Formal Conjectures 亦写成两项相等。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每张有限图都有有限色数，并可具有任意高的色数。对单一见证而言，有限但无统一界描述其有限子图族。紧致性由此排除整张见证的一切有限着色。",
+      "clause": "exact-witness-cardinal",
+      "conclusion": "若有限公共图的色数无界，每次选额外色数至少补足两宿主的已用顶点总数，删掉碰撞原像后再拼接可数无交并，便得到两份拷贝和恰为 ℵ₀ 的色数。",
+      "definitions": "Cardinal.aleph0 是可数无限基数。对同一 H，等于该基数意味着有可数着色，同时每个有限调色板都无法合法着色。",
+      "dependencies": "从一个 ℵ₀ 色数见证推出任意有限色数下界的有限公共图，用 de Bruijn–Erdős 紧致性定理，然后把两份拷贝限制到所取有限子图。",
+      "hypotheses": "若只知道各宿主分别有有限高色数子图，尚未给出对同一张有限图的两份拷贝。用有限图构造公共见证需要有限公共图的色数无界。",
+      "nonvacuity": "取每个正整数阶的完全图的无交并。不同分量可以复用自然数调色板，任何固定有限调色板都会在更大的完全图分量上失败。",
+      "quantifiers": "每个满足条件的宿主对只需存在一组 W 与 H。两份包含关系同时作用于这个 H，因此不能用两张各自高色数的图替代共同见证。",
+      "scope_and_credit": "ℵ₀ 对应 Erdős 的第二句。紧致性也给出一张有限不可三染子图，逐点删除使色数每次至多降一，因而所得公共四色图只回答第一句。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三点路径可以保边单射到三点完全图。可在像子图中只保留路径的两条边，所以额外的第三条边不使拷贝失败。",
+      "clause": "independent-copies",
+      "conclusion": "若两份见证映射存在，则 H 分别同构于两宿主的某个子图，即使两组像顶点全部使用不同名称也满足结论。",
+      "definitions": "Copy 是单射图同态。以 H 的顶点及边在各自单射下的像为子图，单射便给出 H 到该子图的同构。",
+      "dependencies": "Mathlib 的 IsContained 展开为 Nonempty (Copy A B)。Copy 保边且顶点单射，这两性质让拷贝在删点后可限制，在删掉像顶点冲突后可作无交并。",
+      "hypotheses": "两拷贝要求边在各自宿主中存在，用任何一边的合法着色与该边的拷贝映射复合，都可得到 H 的合法着色。",
+      "nonvacuity": "在两张分别带不同标签的 ℵ₁ 完全图中，各自选一列互异顶点。把同一张可数完全图的第 n 个顶点分别映到两列的第 n 个顶点，会给出两个不同陪域的保边单射。",
+      "quantifiers": "在 H 已给定后，两个 IsContained 各自提供一个 Copy。两单射的定义域相同，陪域分别是 V₁ 与 V₂，二者之间无需满足额外一致性条件。",
+      "scope_and_credit": "原刊的 common subgraph 按普通子图解释。Erdős、Hajnal 和 Shelah 的公共奇圈推论也使用这个含义，选择同样长度的奇圈并在两宿主分别取其边。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cc8c0f0f348f6027b5a0489d20521c3eacf0f797db7fcae23bab57a0719ba134",
+  "repository": "lean4human/L4H-20261216-005315-DA39-TwoGraphsShareCountablyChromaticSubgraph",
+  "reviewer_operation": "site-review-SA1hYl7I8zxQklKiyDT4Fbr9AEWukKRV8fYoNK2Et8U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "我从存档 PDF 的第 2 页图像直接核读印刷第 224 页第 4 问，确认第一句两宿主用 ℵ₁，第二句的公共图用 ℵ₀。合并原刊行尾换行后，第二句读作“Perhaps they have a common ℵ₀-chromatic subgraph as well.”。双语稿将代词展开为分别同构于两宿主子图。五条逐项比对覆盖色数定义、两图的量化、两项相等前提、同一见证的存在与精确色数、两份拷贝的内容。第一句的四色目标和接下来的图族量化是同一编号内的其他问法。管理引文的作者、卷页、题号、句序和先行词均与扫描页一致。固定的 Formal Conjectures 声明 erdos_62.variants.aleph0 提供独立的形式文字比对。",
+  "source_digest": "163193198b856462a89daec25b45e5f916e62b672601d7bb70dc3e0bc5cfbd0b",
+  "target_id": "proposition"
+}
