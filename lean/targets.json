@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-005315-DA39-TwoGraphsShareCountablyChromaticSubgraph",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b489d2de6fae82604669dab66dfc76176e5e560ca89bad5879ef12c7cf7891c7",
+      "source": {
+        "revision": "25ce853b699dd40a57f7386948cde5035b5b6771",
+        "path": "README.md",
+        "sha256": "12eadbfe2691b982b56ff90f9796884b799174b2f4a65f3f3209b70a798fddc5",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Contemporary Mathematics 65 (1987), printed p. 224, Question 4, second sentence, referring to the two graphs of the first uncountable chromatic number in the first sentence.",
+        "prior_credit": "Paul Erdős posed the two-graph question in the 1987 source. The Formal Conjectures authors recorded the same statement in Lean. Erdős, Hajnal and Shelah proved the common odd-cycle consequence. De Bruijn and Erdős proved the finite-color compactness theorem used in the scope analysis. Chris Lambie-Hanson established the separate finite-subgraph growth theorem. Johan Land’s 2026 manuscript establishes a distinct obstruction for preserving uncountable chromatic number."
+      },
+      "reading": {
+        "en": {
+          "statement": "Must there exist a simple graph $H$ with $\\chi(H)=\\aleph_0$ that is isomorphic to a subgraph of $G_1$ and to a subgraph of $G_2$? Each copy is given by an independent injective map of vertices that preserves edges. The images may have additional edges in the host graphs.",
+          "title": "A common subgraph of countably infinite chromatic number for two graphs in Erdős Problem 62",
+          "value": "The target asks whether two graphs of the first uncountable chromatic number always support the same subgraph of countably infinite chromatic number. Its two copy conditions allow each host to realize the witness on its own vertices."
+        },
+        "zh": {
+          "statement": "是否必存在一张满足 $\\chi(H)=\\aleph_0$ 的简单图 $H$，它分别同构于 $G_1$ 的一个子图和 $G_2$ 的一个子图？两份拷贝各自由一个保边的顶点单射给出。宿主图在像顶点之间可以有额外的边。",
+          "title": "埃尔德什第 62 题中的两图公共子图能否具有可数无限色数",
+          "value": "这个目标检验两张色数都是第一不可数基数的图，是否总能容纳同一张可数无限色数的子图。两项拷贝条件允许分别在各自的宿主图中选择顶点。"
+        }
+      }
+    }
+  }
 }
